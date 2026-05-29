@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+<script>
+let hourlyPay = Number(prompt("Enter your hourly pay (use 14.50:"));
+let hoursWorked = Number(prompt("Enter your hours worked for 2 weeks (use 64):"));
+let taxRate = Number(prompt("Enter the tax rate (uuse 20):"));
+
+if (hourlyPay === 0) {
+  hourlyPay = 14.50;
+}
+
+if (hoursWorked === 0) {
+  hoursWorked = 64;
+}
+
+if (taxRate === 0) {
+  taxRate = 20;
+}
+
+let grossPay = hourlyPay * hoursWorked;
+let taxAmount = grossPay * (taxRate / 100);
+let netPay = grossPay - taxAmount;
+
+grossPay = Math.round(grossPay * 100) / 100;
+taxAmount = Math.round(taxAmount * 100) / 100;
+netPay = Math.round(netPay * 100) / 100;
+
+let output =
+"Gross Pay: $" + grossPay + "\n" +
+"Uncle Sam's Share: $" + taxAmount + "\n" +
+"Net Pay: $" + netPay;
+
+alert(output);
+
+console.log("Gross Pay: $" + grossPay);
+console.log("Uncle Sam's Share: $" + taxAmount);
+console.log("Net Pay: $" + netPay);
+</script>
+
+</body>
+</html>
